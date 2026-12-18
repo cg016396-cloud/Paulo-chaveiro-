@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Paulo Chaveiro 24 Horas — Atendimento de Emergência</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    :root {
+      --primary: #0f172a;
+      --accent: #f59e0b;
+      --accent-dark: #d97706;
+      --whatsapp: #22c55e;
+      --whatsapp-dark: #16a34a;
+      --bg: #f8fafc;
+      --text: #1e293b;
+      --muted: #64748b;
+      --card: #ffffff;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+
+    /* Faixa de Demonstração */
+    .demo-banner {
+      background: #fef3c7;
+      color: #92400e;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-bottom: 1px solid #fde68a;
+    }
+
+    /* Topo / Hero */
+    header {
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+      color: #fff;
+      padding: 28px 20px 36px;
+      text-align: center;
+    }
+
+    .badge-24h {
+      display: inline-block;
+      background: rgba(245, 158, 11, 0.2);
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    header h1 {
+      font-size: 1.9rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    header p {
+      color: #cbd5e1;
+      font-size: 1rem;
+      max-width: 480px;
+      margin: 0 auto 22px;
+    }
+
+    .phone-highlight {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #fbbf24;
+      margin-bottom: 18px;
+      letter-spacing: 0.5px;
+    }
+
+    .cta-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 380px;
+      margin: 0 auto;
+    }
+
+    .btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 15px 20px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1.05rem;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-call {
+      background: var(--accent);
+      color: #0f172a;
+    }
+
+    .btn-call:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-whatsapp {
+      background: var(--whatsapp);
+      color: #fff;
+    }
+
+    .btn-whatsapp:hover {
+      background: var(--whatsapp-dark);
+    }
+
+    /* Container Principal */
+    .container {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 28px 20px;
+    }
+
+    h2 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    /* Grid de Serviços */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+      border: 1px solid #e2e8f0;
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--primary);
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Diferenciais */
+    .benefits {
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .benefits li {
+      background: var(--card);
+      padding: 12px 16px;
+      border-radius: 10px;
+      border-left: 4px solid var(--accent);
+      font-size: 0.95rem;
+      font-weight: 500;
+      box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    /* Formulário Rápido de Teste */
+    .form-box {
+      background: var(--card);
+      padding: 20px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .form-box label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 4px;
+      margin-top: 12px;
+    }
+
+    .form-box input,
+    .form-box select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.95rem;
+    }
+
+    .form-box button {
+      margin-top: 16px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Rodapé */
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+      padding: 16px 20px 28px;
+    }
+
+    /* Barra Fixa Inferior no Celular */
+    .sticky-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      padding: 10px 14px;
+      display: flex;
+      gap: 10px;
+      box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.15);
+      z-index: 100;
+    }
+
+    .sticky-bar .btn {
+      flex: 1;
+      padding: 12px 10px;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="demo-banner">
+    Site de Demonstração — Dados ilustrativos para avaliação
+  </div>
+
+  <header>
+    <div class="badge-24h">Atendimento 24 Horas</div>
+    <h1>Paulo Chaveiro 24 Horas</h1>
+    <p>Ficou trancado para fora ou perdeu a chave? Chegamos rápido para resolver sua emergência com segurança.</p>
+    <div class="phone-highlight">(81) 97903-8565</div>
+
+    <div class="cta-group">
+      <a class="btn btn-call" href="tel:+5581979038565">
+        Ligar Agora
+      </a>
+      <a class="btn btn-whatsapp" href="https://wa.me/5581979038565?text=Ol%C3%A1%2C%20preciso%20de%20um%20chaveiro%20urgente!" target="_blank" rel="noopener">
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </header>
+
+  <main class="container">
+    <h2>Serviços Oferecidos</h2>
+    <div class="services-grid">
+      <div class="card">
+        <h3>Abertura Residencial</h3>
+        <p>Abertura de portas de casas, apartamentos e portões sem danificar a fechadura.</p>
+      </div>
+      <div class="card">
+        <h3>Chaveiro Automotivo</h3>
+        <p>Abertura de veículos nacionais e importados e cópia de chaves simples ou codificadas.</p>
+      </div>
+      <div class="card">
+        <h3>Troca de Fechaduras</h3>
+        <p>Instalação e substituição de fechaduras, cilindros, travas de segurança e cadeados.</p>
+      </div>
+      <div class="card">
+        <h3>Emergência 24h</h3>
+        <p>Plantão noturno, finais de semana e feriados em Recife e região.</p>
+      </div>
+    </div>
+
+    <h2>Por que chamar o Paulo Chaveiro?</h2>
+    <ul class="benefits">
+      <li>Atendimento rápido direto pelo celular ou WhatsApp</li>
+      <li>Serviço limpo, discreto e sem danificar sua porta</li>
+      <li>Orçamento transparente antes de iniciar o serviço</li>
+      <li>Disponível 24 horas por dia, todos os dias</li>
+    </ul>
+
+    <h2>Solicitar Orçamento Rápido</h2>
+    <div class="form-box">
+      <form id="quoteForm">
+        <label for="nome">Seu nome</label>
+        <input type="text" id="nome" placeholder="Ex.: Maria Silva" required />
+
+        <label for="bairro">Bairro / Localização</label>
+        <input type="text" id="bairro" placeholder="Ex.: Boa Viagem" required />
+
+        <label for="servico">Qual serviço você precisa?</label>
+        <select id="servico">
+          <option value="Abertura de porta residencial">Abertura de porta residencial</option>
+          <option value="Abertura de veículo">Abertura de veículo</option>
+          <option value="Troca de fechadura">Troca de fechadura</option>
+          <option value="Cópia de chave">Cópia de chave</option>
+        </select>
+
+        <button type="submit" class="btn btn-whatsapp">
+          Enviar Pedido no WhatsApp
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <footer>
+    <p>Paulo Chaveiro 24 Horas • Telefone: (81) 97903-8565</p>
+    <p>Modelo de demonstração criado para apresentação comercial.</p>
+  </footer>
+
+  <!-- Barra fixa inferior para facilitar o clique no celular -->
+  <div class="sticky-bar">
+    <a class="btn btn-call" href="tel:+5581979038565">Ligar</a>
+    <a class="btn btn-whatsapp" href="https://wa.me/5581979038565?text=Ol%C3%A1%2C%20preciso%20de%20um%20chaveiro%20urgente!" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+
+  <script>
+    document.getElementById("quoteForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const nome = document.getElementById("nome").value.trim();
+      const bairro = document.getElementById("bairro").value.trim();
+      const servico = document.getElementById("servico").value;
+
+      const mensagem = `Olá! Meu nome é ${nome}. Estou no bairro ${bairro} e preciso de: ${servico}.`;
+      const url = `https://wa.me/5581979038565?text=${encodeURIComponent(mensagem)}`;
+      window.open(url, "_blank");
+    });
+  </script>
+</body>
+</html>
